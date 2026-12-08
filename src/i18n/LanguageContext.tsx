@@ -35,7 +35,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      // Storage unavailable (private mode, blocked site data) — the choice just won't persist.
+      // Storage unavailable (private mode, blocked site data): the choice just won't persist.
     }
   }, [lang]);
 

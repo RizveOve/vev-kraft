@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 
+// Order matches `hero.slides` (the alt text) in translations.
 const SLIDES = [
+  "/hero/06-network-datacentre.svg",
+  "/hero/05-image-processing.svg",
   "/hero/01-web-development.svg",
   "/hero/02-accessibility.svg",
   "/hero/03-cloud-migration.svg",
   "/hero/04-ai-integration.svg",
-  "/hero/05-image-processing.svg",
 ];
 const INTERVAL_MS = 4500;
 

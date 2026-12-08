@@ -13,16 +13,16 @@ export function pageMeta(route: Route, t: Dictionary): PageMeta {
     case "service": {
       const service = t.services.items.find((s) => s.slug === route.slug);
       if (service) {
-        return { title: `${service.title} — VevKraft`, description: clip(service.short), path: serviceHref(service.slug) };
+        return { title: `${service.title} | VevKraft`, description: clip(service.short), path: serviceHref(service.slug) };
       }
       return pageMeta({ page: "services" }, t);
     }
     case "services":
-      return { title: `${t.nav.services} — VevKraft`, description: clip(t.services.sub), path: "/services" };
+      return { title: `${t.nav.services} | VevKraft`, description: clip(t.services.sub), path: "/services" };
     case "about":
-      return { title: `${t.nav.about} — VevKraft`, description: clip(t.about.intro), path: "/about" };
+      return { title: `${t.nav.about} | VevKraft`, description: clip(t.about.intro), path: "/about" };
     case "contact":
-      return { title: `${t.nav.contact} — VevKraft`, description: clip(t.contact.sub), path: "/contact" };
+      return { title: `${t.nav.contact} | VevKraft`, description: clip(t.contact.sub), path: "/contact" };
     default:
       return { title: t.seo.homeTitle, description: clip(t.seo.homeDescription), path: "/" };
   }

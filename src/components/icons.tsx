@@ -145,12 +145,85 @@ export function ChartIcon({ className }: IconProps) {
   );
 }
 
+export function DroneIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <rect x="9.5" y="9.5" width="5" height="5" rx="1.2" />
+      <path d="M9.5 9.5 6.5 6.5M14.5 9.5l3-3M9.5 14.5l-3 3M14.5 14.5l3 3" />
+      <circle cx="5.5" cy="5.5" r="2.2" />
+      <circle cx="18.5" cy="5.5" r="2.2" />
+      <circle cx="5.5" cy="18.5" r="2.2" />
+      <circle cx="18.5" cy="18.5" r="2.2" />
+    </svg>
+  );
+}
+
+export function VideoIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <rect x="3" y="6.5" width="12.5" height="11" rx="2" />
+      <path d="M15.5 10.5 21 7.5v9l-5.5-3" />
+      <path d="M8 10v4l3.2-2Z" />
+    </svg>
+  );
+}
+
+export function NetworkIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <rect x="9" y="3" width="6" height="5" rx="1" />
+      <rect x="3" y="16" width="6" height="5" rx="1" />
+      <rect x="15" y="16" width="6" height="5" rx="1" />
+      <path d="M12 8v4M6 16v-2h12v2" />
+    </svg>
+  );
+}
+
+export function PinIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </svg>
+  );
+}
+
+export function MonitorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <rect x="3" y="4.5" width="18" height="12" rx="2" />
+      <path d="M9 20h6M12 16.5V20" />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5Z" />
+    </svg>
+  );
+}
+
+export function MailIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${base} ${className ?? ""}`} {...strokeProps}>
+      <rect x="3" y="5.5" width="18" height="13" rx="2" />
+      <path d="M3.5 7l8.5 6 8.5-6" />
+    </svg>
+  );
+}
+
 const SERVICE_ICONS: Record<string, (props: IconProps) => React.JSX.Element> = {
   "accessible-web-development": AccessIcon,
   "ai-image-processing": SparkIcon,
   "cloud-migration": CloudIcon,
   "it-consultancy-training": AdviceIcon,
+  "network-it-support": NetworkIcon,
   "hardware-lifecycle": HardwareIcon,
+  "drone-inspection": DroneIcon,
+  "fpv-video": VideoIcon,
 };
 
 export function ServiceIcon({ slug, className }: IconProps & { slug: string }) {
