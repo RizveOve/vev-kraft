@@ -1,7 +1,8 @@
 import { useLanguage } from "../i18n/LanguageContext";
-import { AccessIcon, ChartIcon, LayersIcon, PhoneIcon } from "./icons";
+import { CheckIcon, LayersIcon, PhoneIcon, PinIcon } from "./icons";
 
-const ICONS = [PhoneIcon, LayersIcon, AccessIcon, ChartIcon];
+// Same order as `why.items` in translations.
+const ICONS = [PhoneIcon, LayersIcon, PinIcon, CheckIcon];
 
 export default function WhyVevKraft() {
   const { t } = useLanguage();
@@ -15,7 +16,7 @@ export default function WhyVevKraft() {
 
         <div className="mt-10 grid gap-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-10">
           {t.why.items.map((item, i) => {
-            const Icon = ICONS[i];
+            const Icon = ICONS[i] ?? CheckIcon;
             return (
               <div key={item.title}>
                 <Icon className="h-6 w-6 text-blue" />

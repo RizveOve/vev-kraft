@@ -20,13 +20,14 @@ const logoIconSvg = readFileSync(join(dist, "logo-icon.svg"), "utf8");
 const logoReversedSvg = readFileSync(join(dist, "logo-reversed.svg"), "utf8");
 
 const toDataUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
-const photoDataUri = `data:image/jpeg;base64,${readFileSync(join(dist, "rizve-hasan.jpg")).toString("base64")}`;
+const jpegDataUri = (file) => `data:image/jpeg;base64,${readFileSync(join(dist, file)).toString("base64")}`;
 
 const bundledJs = js
   .replaceAll("/logo-icon.svg", toDataUri(logoIconSvg))
   .replaceAll("/logo-reversed.svg", toDataUri(logoReversedSvg))
   .replaceAll("/logo.svg", toDataUri(logoSvg))
-  .replaceAll("/rizve-hasan.jpg", photoDataUri);
+  .replaceAll("/rizve-hasan.jpg", jpegDataUri("rizve-hasan.jpg"))
+  .replaceAll("/atiqur-rahman.jpg", jpegDataUri("atiqur-rahman.jpg"));
 
 let bundledWithHero = bundledJs;
 for (const file of readdirSync(join(dist, "hero"))) {

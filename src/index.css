@@ -13,6 +13,17 @@
   --color-paper-dim: #f1f1ef;
   --color-line: #e4e4e1;
   --color-stone: #e2e2dd;
+
+  /* Client strip on the home page; duration is set inline from the strip's width. */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 html {

@@ -1,8 +1,8 @@
 import type { ServiceItem } from "../i18n/translations";
 import { useLanguage } from "../i18n/LanguageContext";
 import { serviceHref } from "../router";
-import { CONTACT_PHONE, CONTACT_PHONE_HREF } from "../siteInfo";
-import { ArrowIcon, CheckIcon, ServiceIcon } from "./icons";
+import { CONTACT_PHONE, CONTACT_PHONE_HREF, DRONE_LEAD, DRONE_SERVICE_SLUGS } from "../siteInfo";
+import { ArrowIcon, CheckIcon, PhoneIcon, ServiceIcon } from "./icons";
 
 export default function ServiceDetail({ service }: { service: ServiceItem }) {
   const { t } = useLanguage();
@@ -46,26 +46,48 @@ export default function ServiceDetail({ service }: { service: ServiceItem }) {
               </li>
             ))}
           </ul>
+
+          {DRONE_SERVICE_SLUGS.includes(service.slug) && (
+            <div className="mt-12">
+              <h2 className="text-sm font-semibold uppercase tracking-widest text-blue">
+                {t.servicePage.pilotHeading}
+              </h2>
+              <div className="mt-6 flex items-center gap-5 rounded-2xl border border-line bg-white p-5">
+                <img
+                  src={DRONE_LEAD.photo}
+                  alt=""
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  className="h-20 w-20 flex-none rounded-2xl object-cover"
+                />
+                <div>
+                  <p className="font-display text-lg font-semibold text-ink">{DRONE_LEAD.name}</p>
+                  <p className="text-sm text-ink-soft/70">{t.about.droneLead.role}</p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         <aside className="h-fit rounded-3xl border border-line bg-white p-7 lg:sticky lg:top-24">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-dark">
-            {t.servicePage.priceLabel}
-          </p>
-          <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{service.price}</p>
-          <p className="mt-2 text-xs text-ink-soft/60">{t.servicePage.priceNote}</p>
+          <h2 className="font-display text-xl font-semibold leading-snug text-ink">{t.servicePage.priceHeading}</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{t.servicePage.priceText}</p>
           <a
             href="/contact"
             className="mt-6 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-blue"
           >
             {t.servicePage.contactCta}
           </a>
-          <p className="mt-4 text-center text-sm text-ink-soft/60">
-            {t.servicePage.orCall}{" "}
-            <a href={`tel:${CONTACT_PHONE_HREF}`} className="font-medium text-ink hover:text-blue">
-              {CONTACT_PHONE}
-            </a>
-          </p>
+          <a
+            href={`tel:${CONTACT_PHONE_HREF}`}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-ink/15 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-blue hover:text-blue"
+          >
+            <PhoneIcon className="h-4 w-4 flex-none" />
+            <span>
+              {t.servicePage.orCall} <span className="whitespace-nowrap">{CONTACT_PHONE}</span>
+            </span>
+          </a>
         </aside>
       </div>
 

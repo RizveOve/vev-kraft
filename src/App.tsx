@@ -4,11 +4,13 @@ import { useRoute, type Route } from "./router";
 import { pageMeta } from "./seo";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import TrustedBy from "./components/TrustedBy";
+import ServiceGroups from "./components/ServiceGroups";
 import Services from "./components/Services";
 import ServiceDetail from "./components/ServiceDetail";
 import WhyVevKraft from "./components/WhyVevKraft";
 import HowItWorks from "./components/HowItWorks";
-import MeetRizve from "./components/MeetRizve";
+import MeetTeam from "./components/MeetTeam";
 import Faq from "./components/Faq";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -18,9 +20,11 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <TrustedBy />
+      <ServiceGroups />
       <WhyVevKraft />
       <HowItWorks />
-      <MeetRizve />
+      <MeetTeam />
       <Faq />
     </>
   );

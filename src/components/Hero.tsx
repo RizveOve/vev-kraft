@@ -1,6 +1,9 @@
 import { useLanguage } from "../i18n/LanguageContext";
-import { CLIENTS } from "../siteInfo";
 import HeroSlideshow from "./HeroSlideshow";
+import { CheckIcon, MonitorIcon, PinIcon } from "./icons";
+
+// Same order as `hero.highlights` in translations.
+const HIGHLIGHT_ICONS = [PinIcon, MonitorIcon, CheckIcon];
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -16,14 +19,18 @@ export default function Hero() {
         style={{ background: "radial-gradient(circle, #3E6FE0, transparent 70%)" }}
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pb-16 pt-12 sm:pb-20 sm:pt-16 md:pb-28 md:pt-20">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pb-14 pt-12 sm:pb-16 sm:pt-16 md:pb-20 md:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h1 className="max-w-3xl font-display text-[2rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08] xl:text-[3.5rem]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft/70 sm:text-sm">
+              {t.hero.eyebrow}
+            </p>
+
+            <h1 className="mt-4 max-w-3xl font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05] xl:text-[3.75rem]">
               {t.hero.headline}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft/75 sm:mt-6 sm:text-lg md:text-xl">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft/75 sm:mt-6 sm:text-lg">
               {t.hero.sub}
             </p>
 
@@ -41,22 +48,23 @@ export default function Hero() {
                 {t.hero.ctaSecondary}
               </a>
             </div>
+
+            <ul className="mt-8 flex flex-col gap-3 text-sm text-ink-soft/80 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:text-[15px]">
+              {t.hero.highlights.map((text, i) => {
+                const Icon = HIGHLIGHT_ICONS[i] ?? CheckIcon;
+                return (
+                  <li key={text} className="flex items-center gap-2.5">
+                    <Icon className="h-5 w-5 flex-none text-ink" />
+                    {text}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {/* Illustrations are a desktop-only extra; phones and tablets get the text straight away. */}
           <div className="hidden lg:col-span-5 lg:block">
             <HeroSlideshow />
-          </div>
-        </div>
-
-        <div className="mt-12 border-t border-ink/10 pt-8 sm:mt-16">
-          <p className="text-xs font-medium uppercase tracking-widest text-ink-soft/55">
-            {t.hero.trustedBy}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-display text-base font-medium text-ink-soft/75 sm:gap-x-10 sm:gap-y-3 sm:text-lg md:text-xl">
-            {CLIENTS.map((c) => (
-              <span key={c}>{c}</span>
-            ))}
           </div>
         </div>
       </div>

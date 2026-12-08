@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from "../siteInfo";
 
-// FormSubmit relays form posts to the inbox below — no backend or account needed.
+// FormSubmit relays form posts to the inbox below; no backend or account needed.
 // The very first submission triggers a one-time activation email to this address.
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
@@ -32,7 +32,7 @@ function ContactForm() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
-          company: data.get("company") || "—",
+          company: data.get("company") || "-",
           message: data.get("message"),
           _replyto: data.get("email"),
           _subject: `VevKraft contact form: ${data.get("name")}`,
